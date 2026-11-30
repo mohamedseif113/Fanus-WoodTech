@@ -1,0 +1,202 @@
+{
+  "rooms": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "productsMeta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 2,
+    "links": [
+      {
+        "url": null,
+        "label": "&laquo; Previous",
+        "page": null,
+        "active": false
+      },
+      {
+        "url": "https://woodcoder.com/tr/en/design-by-room/living-room?page=1",
+        "label": "1",
+        "page": 1,
+        "active": true
+      },
+      {
+        "url": "https://woodcoder.com/tr/en/design-by-room/living-room?page=2",
+        "label": "2",
+        "page": 2,
+        "active": false
+      },
+      {
+        "url": "https://woodcoder.com/tr/en/design-by-room/living-room?page=2",
+        "label": "Next &raquo;",
+        "page": 2,
+        "active": false
+      }
+    ],
+    "path": "https://woodcoder.com/tr/en/design-by-room/living-room",
+    "per_page": 25,
+    "to": 25,
+    "total": 26,
+    "status": true,
+    "message": "Done!"
+  },
+  "product0": {
+    "id": 193,
+    "title": "Wooden arm Sofa",
+    "description": null,
+    "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/YKIn6QOfRJ2W4Fgs30wiNw57k.svg",
+    "configuratorUrl": "https://woodcoder.com/tr/en/configurator/living-room/sofa/create-new",
+    "picture": "https://assets.woodcoder.com/storage/app/public/asset/site/img/products/D4BFpnMOoAW0v6Z8joXEF67OD.webp",
+    "constructionPeriod": null,
+    "category": {
+      "id": 90,
+      "slug": "sofa",
+      "title": "Sofa",
+      "product_page_title": "Sofa",
+      "shortDescription": "",
+      "youtubeLink": "https://youtube.com/shorts/9ZnMuHkj8GU",
+      "description": "",
+      "configuratorUrl": null,
+      "icon": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/icon/6pbiPsWXWyoZYhOno670.webp",
+      "banner": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/07rvlMouQBmm5ys3hisN.webp",
+      "banners": {
+        "desktop": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/07rvlMouQBmm5ys3hisN.webp",
+        "tablet": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/tablet/F13OlkSeWT3qZMFnT6Ql.webp",
+        "mobile": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/mobile/keWKFzfKJjD4g33Vt7mR.webp"
+      },
+      "picture": null,
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/YKIn6QOfRJ2W4Fgs30wiNw57k.svg",
+      "parentId": 100,
+      "color": null,
+      "calculatorClass": false,
+      "editorClass": null,
+      "status": "active",
+      "url": null,
+      "productUrl": null
+    },
+    "prices": {
+      "totalPrice": 25100,
+      "boardPrice": 26400,
+      "symbol": "₺"
+    },
+    "isFullSizeImage": false,
+    "isCollection": false
+  },
+  "categoryListSample": [
+    {
+      "id": 100,
+      "title": "Living room",
+      "slug": "living-room",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/HuvHvaVmwDH24URkWqXqLApH4.svg"
+    },
+    {
+      "id": 101,
+      "title": "Dining room",
+      "slug": "dining-room",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/l7PFzqFHxQP4GZLqxOcvAubgg.svg"
+    },
+    {
+      "id": 105,
+      "title": "Entryway",
+      "slug": "entryway",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/maDXlVLe1JAqzacD1CNsBvvQU.svg"
+    },
+    {
+      "id": 107,
+      "title": "Bedroom",
+      "slug": "bedroom",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/xOoUmngVDmqqO9HGungzRu4AS.svg"
+    },
+    {
+      "id": 104,
+      "title": "Bathroom",
+      "slug": "bathroom",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/gPZmVx7PGCCeGIqJBElkYS0XV.svg"
+    },
+    {
+      "id": 83,
+      "title": "Kitchen",
+      "slug": "kitchen",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/JSkMKQXbMcBRKci5Ld0FIfNyB.svg"
+    },
+    {
+      "id": 103,
+      "title": "Teen room",
+      "slug": "teen-room",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/00VNr7EusnuqMLDLzX4Lrwrv1.svg"
+    },
+    {
+      "id": 102,
+      "title": "Office",
+      "slug": "office",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/pFQ0Nn7m80Z24wH1bVnkGfV1Z.svg"
+    },
+    {
+      "id": 208,
+      "title": "Decor",
+      "slug": "decor",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/iku2WMd02NeLk6ImJh7AugRe4.svg"
+    },
+    {
+      "id": 96,
+      "title": "Simple shapes",
+      "slug": "simple-shapes",
+      "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/4kMhIpSUJoCv6z6CcrB3EnfOl.svg"
+    }
+  ],
+  "generalRooms": {
+    "data": [
+      {
+        "title": "Living room",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/living-room"
+      },
+      {
+        "title": "Dining room",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/dining-room"
+      },
+      {
+        "title": "Entryway",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/entryway"
+      },
+      {
+        "title": "Bedroom",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/bedroom"
+      },
+      {
+        "title": "Bathroom",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/bathroom"
+      },
+      {
+        "title": "Kitchen",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/kitchen"
+      },
+      {
+        "title": "Teen room",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/teen-room"
+      },
+      {
+        "title": "Office",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/office"
+      },
+      {
+        "title": "Decor",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/decor"
+      },
+      {
+        "title": "Simple shapes",
+        "url": "https://woodcoder.com/tr/en/browse-our-designs/simple-shapes"
+      }
+    ]
+  },
+  "generalCats": {
+    "data": []
+  }
+}

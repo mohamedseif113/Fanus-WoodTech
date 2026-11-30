@@ -29,6 +29,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { FadeIn, HoverElevate } from "@/components/ui/motion";
+import { DesignCardGrid } from "@/components/catalog/CatalogViews";
+import { designsForFanusCategory } from "@/lib/catalog";
 
 const AVAILABLE_MATERIALS: {
   id: WoodMaterial;
@@ -54,6 +56,33 @@ const AVAILABLE_FINISHES: {
   { id: "satin", labelTr: "Saten Yarı Mat", labelEn: "Satin Semi-Matte" },
   { id: "gloss", labelTr: "Parlak Lake", labelEn: "Gloss Lacquer" },
 ];
+
+function CatalogDesignsForProduct({
+  categoryKey,
+  isEn,
+}: {
+  categoryKey: string;
+  isEn: boolean;
+}) {
+  const designs = designsForFanusCategory(categoryKey).slice(0, 8);
+  if (designs.length === 0) return null;
+
+  return (
+    <section className="mt-16 pt-12 border-t border-stone-200">
+      <div className="mb-6">
+        <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+          {isEn ? "Browse user designs" : "Kullanıcı tasarımları"}
+        </h2>
+        <p className="text-sm text-stone-500 mt-1">
+          {isEn
+            ? "Search by rooms and find the pieces you want to create"
+            : "Odalara göre arayın ve oluşturmak istediğiniz parçaları bulun"}
+        </p>
+      </div>
+      <DesignCardGrid items={designs} />
+    </section>
+  );
+}
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -551,6 +580,11 @@ export default function ProductDetailPage() {
           </div>
         </FadeIn>
       </div>
+
+      <CatalogDesignsForProduct
+        categoryKey={product.categoryKey}
+        isEn={isEn}
+      />
 
       {/* Related Products Section */}
       <section className="mt-16 sm:mt-24 pt-12 border-t border-stone-200">

@@ -1,0 +1,163 @@
+{
+  "component": "BrowseOurDesigns",
+  "low": {
+    "isArray": false,
+    "len": 25,
+    "meta": {
+      "current_page": 1,
+      "from": 1,
+      "last_page": 2,
+      "links": [
+        {
+          "url": null,
+          "label": "&laquo; Previous",
+          "page": null,
+          "active": false
+        },
+        {
+          "url": "https://woodcoder.com/tr/en/browse-our-designs/living-room?page_low=1",
+          "label": "1",
+          "page": 1,
+          "active": true
+        },
+        {
+          "url": "https://woodcoder.com/tr/en/browse-our-designs/living-room?page_low=2",
+          "label": "2",
+          "page": 2,
+          "active": false
+        },
+        {
+          "url": "https://woodcoder.com/tr/en/browse-our-designs/living-room?page_low=2",
+          "label": "Next &raquo;",
+          "page": 2,
+          "active": false
+        }
+      ],
+      "path": "https://woodcoder.com/tr/en/browse-our-designs/living-room",
+      "per_page": 25,
+      "to": 25,
+      "total": 28,
+      "status": true,
+      "message": "Done!"
+    },
+    "item0": {
+      "id": 395,
+      "title": "TV wall stand",
+      "description": null,
+      "svg": null,
+      "configuratorUrl": "https://woodcoder.com/tr/en/collection/wdc-100395",
+      "picture": "https://assets.woodcoder.com/storage/app/public/asset/site/img/products/SfpXESyADqGrf1mglJnMNd4W3.webp",
+      "constructionPeriod": null,
+      "category": {
+        "id": 64,
+        "slug": "tv-wall-stand",
+        "title": "TV wall stand",
+        "product_page_title": "TV wall stand",
+        "shortDescription": "",
+        "youtubeLink": null,
+        "description": "",
+        "configuratorUrl": null,
+        "icon": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/icon/0oBtXjGc9y3914GLtgsypx5pS.webp",
+        "banner": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/RJ68sVwpfqTrS2QFRChsyDNx3.webp",
+        "banners": {
+          "desktop": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/RJ68sVwpfqTrS2QFRChsyDNx3.webp",
+          "tablet": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/tablet/8776lcYVN8ChgNkkLn1F7KsSq.webp",
+          "mobile": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/mobile/lgeBuAo2Fo7oqtlbGp3792Njy.webp"
+        },
+        "picture": null,
+        "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/YKIn6QOfRJ2W4Fgs30wiNw57k.svg",
+        "parentId": 115,
+        "color": "",
+        "calculatorClass": false,
+        "editorClass": null,
+        "status": "active",
+        "url": null,
+        "productUrl": null
+      },
+      "prices": {
+        "totalPrice": 4500,
+        "boardPrice": 4700,
+        "symbol": "₺"
+      },
+      "isFullSizeImage": true,
+      "isCollection": true
+    }
+  },
+  "high": {
+    "isArray": false,
+    "len": 15,
+    "meta": {
+      "current_page": 1,
+      "from": 1,
+      "last_page": 1,
+      "links": [
+        {
+          "url": null,
+          "label": "&laquo; Previous",
+          "page": null,
+          "active": false
+        },
+        {
+          "url": "https://woodcoder.com/tr/en/browse-our-designs/living-room?page_high=1",
+          "label": "1",
+          "page": 1,
+          "active": true
+        },
+        {
+          "url": null,
+          "label": "Next &raquo;",
+          "page": null,
+          "active": false
+        }
+      ],
+      "path": "https://woodcoder.com/tr/en/browse-our-designs/living-room",
+      "per_page": 25,
+      "to": 15,
+      "total": 15,
+      "status": true,
+      "message": "Done!"
+    },
+    "item0": {
+      "id": 383,
+      "title": "Floor corner display cabinet",
+      "description": null,
+      "svg": null,
+      "configuratorUrl": "https://woodcoder.com/tr/en/collection/wdc-100383",
+      "picture": "https://assets.woodcoder.com/storage/app/public/asset/site/img/products/n9c50ufUO8p7osvpEEdvSEBKD.webp",
+      "constructionPeriod": null,
+      "category": {
+        "id": 35,
+        "slug": "floor-corner-display-cabinet",
+        "title": "Floor corner display cabinet",
+        "product_page_title": "Floor corner display cabinet",
+        "shortDescription": "",
+        "youtubeLink": null,
+        "description": "",
+        "configuratorUrl": null,
+        "icon": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/icon/oMKECII6XirZ1RYXpHaOYChx1.webp",
+        "banner": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/hkCfxoO6QCX6E9alOhvn.webp",
+        "banners": {
+          "desktop": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/hkCfxoO6QCX6E9alOhvn.webp",
+          "tablet": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/tablet/aMxn7JscL5VRDNpicwXq.webp",
+          "mobile": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/banner/mobile/9Aa6UKnGSKY4yXahSZus.webp"
+        },
+        "picture": null,
+        "svg": "https://assets.woodcoder.com/storage/app/public/asset/site/img/categories/svg/YKIn6QOfRJ2W4Fgs30wiNw57k.svg",
+        "parentId": 108,
+        "color": "#F7F7EB",
+        "calculatorClass": false,
+        "editorClass": null,
+        "status": "active",
+        "url": null,
+        "productUrl": null
+      },
+      "prices": {
+        "totalPrice": 26200,
+        "boardPrice": 27600,
+        "symbol": "₺"
+      },
+      "isFullSizeImage": false,
+      "isCollection": true
+    }
+  }
+}

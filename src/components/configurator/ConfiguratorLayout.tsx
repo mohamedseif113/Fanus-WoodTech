@@ -11,6 +11,7 @@ import { SavedDesignsModal } from "./SavedDesignsModal";
 import { useTVStandStore } from "@/store/useTVStandStore";
 import { useConfiguratorStore } from "@/store/useConfiguratorStore";
 import { useI18nStore } from "@/store/useI18nStore";
+import { getCatalogItem, presetFor } from "@/lib/catalog";
 
 // Dynamically import Three.js Canvas with SSR disabled
 const ConfiguratorCanvas = dynamic(
@@ -52,6 +53,32 @@ export const ConfiguratorLayout: React.FC = () => {
   useEffect(() => {
     const modelParam = searchParams.get("model");
     const productParam = searchParams.get("product");
+    const catalogId = Number(searchParams.get("catalog"));
+    const catalogRoom = searchParams.get("room") || "";
+    const catalogItem = catalogId ? getCatalogItem(catalogRoom, catalogId) : undefined;
+
+    if (catalogItem) {
+      const preset = presetFor(catalogItem);
+      if (preset.model === "tv-stand") {
+        setActiveModel("tv-stand");
+        tvStore.setWidth(preset.width);
+        tvStore.setHeight(preset.height);
+        tvStore.setDepth(preset.depth);
+        tvStore.setMaterial(preset.material);
+      } else {
+        setActiveModel("cabinet");
+        cabinetStore.setDimensions({
+          width: preset.width,
+          height: preset.height,
+          depth: preset.depth,
+        });
+        cabinetStore.setMaterial(preset.material);
+        cabinetStore.setShelfCount(preset.shelves);
+        cabinetStore.setDoorType(preset.doors);
+        cabinetStore.setFinish("satin");
+      }
+      return;
+    }
 
     if (
       modelParam === "cabinet" ||

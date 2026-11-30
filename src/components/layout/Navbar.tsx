@@ -41,11 +41,18 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { href: "/", label: t.nav.home },
+    { href: "/design-by-room/living-room", label: language === "en" ? "Design by room" : "Odaya göre", match: "/design-by-room" },
+    { href: "/browse-designs/living-room", label: language === "en" ? "Browse designs" : "Tasarımlar", match: "/browse-designs" },
     { href: "/products", label: t.nav.products },
-    { href: "/categories", label: t.nav.categories },
     { href: "/configurator", label: t.nav.configurator, isPrimary: true },
     { href: "/manufacturing", label: t.nav.manufacturing },
   ];
+
+  const isLinkActive = (href: string, match?: string) => {
+    if (href === "/") return pathname === "/";
+    if (match) return pathname.startsWith(match) || (match === "/browse-designs" && pathname.startsWith("/designs"));
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   const handleSelectLang = (lang: Language) => {
     setLanguage(lang);
@@ -86,7 +93,7 @@ export const Navbar: React.FC = () => {
         {/* DESKTOP NAV LINKS */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-2">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = isLinkActive(link.href, "match" in link ? link.match : undefined);
 
             if (link.isPrimary) {
               return (
@@ -206,7 +213,7 @@ export const Navbar: React.FC = () => {
           {/* Menu Drawer */}
           <div className="relative z-40 md:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-2 shadow-soft-lg animate-in fade-in slide-in-from-top-2 duration-150">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = isLinkActive(link.href, "match" in link ? link.match : undefined);
 
               if (link.isPrimary) {
                 return (

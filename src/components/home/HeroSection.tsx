@@ -14,10 +14,12 @@ import {
   MoveRight,
 } from "lucide-react";
 import { easeOutCubic, HoverElevate } from "@/components/ui/motion";
+import { configuratorHref, formatTry, getDesign } from "@/lib/catalog";
 
 export const HeroSection: React.FC = () => {
   const { t, language } = useI18nStore();
   const isEn = language === "en";
+  const showcase = getDesign("living-room", 390) || getDesign("living-room", 395);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F5F2EB] to-[#FAF8F5] pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-stone-200/80">
@@ -144,8 +146,8 @@ export const HeroSection: React.FC = () => {
             <div className="relative rounded-3xl overflow-hidden border border-stone-200/90 shadow-soft-xl bg-white p-2 group">
               <div className="relative h-[420px] rounded-2xl overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1000&q=80"
-                  alt="Fanus WoodTech 3D Furniture"
+                  src={showcase?.picture}
+                  alt={showcase?.title || "Furniture"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-black/10" />
@@ -170,16 +172,15 @@ export const HeroSection: React.FC = () => {
                   </div>
                   <div className="flex justify-between items-end">
                     <div>
-                      <h3 className="font-bold text-lg text-white" suppressHydrationWarning>
-                        <span translate="no" className="notranslate" suppressHydrationWarning>Fanus</span>{" "}
-                        {isEn ? "Master Display Cabinet" : "Master Vitrin Dolabı"}
+                      <h3 className="font-bold text-lg text-white">
+                        {showcase?.title}
                       </h3>
                       <p className="text-xs text-stone-300">
-                        120 x 180 x 40 cm • {isEn ? "Natural Oak" : "Doğal Meşe"}
+                        {showcase ? formatTry(showcase.price) : ""} · {showcase?.categoryTitle}
                       </p>
                     </div>
                     <Link
-                      href="/configurator"
+                      href={showcase ? configuratorHref(showcase) : "/configurator"}
                       className="px-3.5 py-2 bg-white text-stone-900 font-bold text-xs rounded-xl shadow-soft-sm hover:bg-wood-100 transition-all flex items-center gap-1.5 active:scale-95"
                     >
                       <span>{isEn ? "Customize 3D" : "3D Özelleştir"}</span>

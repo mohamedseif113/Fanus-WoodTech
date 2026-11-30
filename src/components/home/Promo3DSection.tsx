@@ -13,10 +13,13 @@ import {
   Check,
 } from "lucide-react";
 import { FadeIn, HoverElevate } from "@/components/ui/motion";
+import { configuratorHref, getDesign } from "@/lib/catalog";
 
 export const Promo3DSection: React.FC = () => {
   const { t, language } = useI18nStore();
   const isEn = language === "en";
+  const showcase = getDesign("living-room", 395);
+  const studioHref = showcase ? configuratorHref(showcase) : "/configurator";
 
   return (
     <section className="py-16 sm:py-24 bg-charcoal-950 text-white overflow-hidden relative border-b border-stone-800">
@@ -77,7 +80,7 @@ export const Promo3DSection: React.FC = () => {
             <div className="pt-4">
               <HoverElevate yOffset={-3} className="inline-block">
                 <Link
-                  href="/configurator"
+                  href={studioHref}
                   className="inline-flex items-center gap-2.5 px-7 py-4 bg-wood-600 hover:bg-wood-500 text-white font-bold text-sm rounded-xl shadow-soft-lg transition-all active:scale-95"
                 >
                   <Sparkles className="w-4 h-4 text-amber-200" />
@@ -93,8 +96,8 @@ export const Promo3DSection: React.FC = () => {
             <div className="relative rounded-3xl overflow-hidden border border-stone-800 bg-stone-900/60 p-4 shadow-2xl group">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
-                  alt="3D Furniture Studio"
+                  src={showcase?.picture || ""}
+                  alt={showcase?.title || "3D Furniture Studio"}
                   className="w-full h-full object-cover opacity-85 group-hover:scale-108 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent" />
@@ -118,7 +121,7 @@ export const Promo3DSection: React.FC = () => {
                     </div>
                   </div>
                   <Link
-                    href="/configurator"
+                    href={studioHref}
                     className="p-2 bg-wood-700 hover:bg-wood-600 rounded-lg text-white transition-all active:scale-95"
                     aria-label={isEn ? "Open 3D Studio" : "3D Stüdyoyu Aç"}
                   >
