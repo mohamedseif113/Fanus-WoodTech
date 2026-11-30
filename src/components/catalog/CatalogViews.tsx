@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { useI18nStore } from "@/store/useI18nStore";
@@ -14,15 +13,9 @@ import {
   designsForItem,
   designsForRoom,
   formatTry,
-  presetFor,
   roomLabel,
   templatesForRoom,
 } from "@/lib/catalog";
-
-const ProductPreview3D = dynamic(
-  () => import("@/components/furniture-3d/ProductPreview3D").then((mod) => mod.ProductPreview3D),
-  { ssr: false }
-);
 
 function copy(language: string) {
   const en = language === "en";
@@ -221,7 +214,6 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
   const { language } = useI18nStore();
   const router = useRouter();
   const text = copy(language);
-  const preset = presetFor(item);
   const related = designsForItem(item);
   const room = CATALOG_ROOMS.find((entry) => entry.slug === item.room);
 
@@ -238,13 +230,10 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
 
         <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-6 items-start">
           <div className="h-[520px] bg-white rounded-3xl border border-slate-200 overflow-hidden">
-            <ProductPreview3D
-              dimensions={{ width: preset.width, height: preset.height, depth: preset.depth }}
-              material={preset.material}
-              shelfCount={preset.shelves}
-              doorType={preset.doors}
-              finish="satin"
-              isTV={preset.model === "tv-stand"}
+            <img
+              src={item.picture}
+              alt={item.title}
+              className="w-full h-full object-cover"
             />
           </div>
 
