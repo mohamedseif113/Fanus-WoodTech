@@ -14,6 +14,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import { StorageBed3D, StorageBed3DProps } from "./StorageBed3D";
 import { ASSEMBLY_STEPS } from "@/lib/constants/assemblySteps";
+import { WebGLErrorBoundary, createSafeWebGLRenderer } from "./WebGLErrorBoundary";
 
 function CameraStepController({
   step,
@@ -107,52 +108,60 @@ export const StorageBedCanvas: React.FC<StorageBedCanvasProps> = ({
 }) => {
   return (
     <div className="w-full h-full relative select-none bg-[#ded7cb]">
-      <Canvas
-        shadows
-        camera={{ position: [2.5, 1.4, 2.8], fov: 42 }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
-        className="canvas-3d-cursor"
-      >
-        <CameraStepController step={assemblyStep} resetTrigger={resetCameraTrigger} />
+      <WebGLErrorBoundary className="rounded-none">
+        <Canvas
+          shadows
+          camera={{ position: [2.5, 1.4, 2.8], fov: 42 }}
+          gl={(canvas) =>
+            createSafeWebGLRenderer(canvas, {
+              antialias: true,
+              alpha: true,
+              preserveDrawingBuffer: true,
+            })
+          }
+          className="canvas-3d-cursor"
+        >
+          <CameraStepController step={assemblyStep} resetTrigger={resetCameraTrigger} />
 
-        <Suspense fallback={null}>
-          <Environment files="/studio.hdr" />
-        </Suspense>
+          <Suspense fallback={null}>
+            <Environment files="/studio.hdr" />
+          </Suspense>
 
-        <directionalLight
-          castShadow
-          position={[4.5, 7.5, 4.0]}
-          intensity={1.15}
-          shadow-mapSize={[1024, 1024]}
-          shadow-camera-near={0.5}
-          shadow-camera-far={18}
-          shadow-camera-left={-4}
-          shadow-camera-right={4}
-          shadow-camera-top={4}
-          shadow-camera-bottom={-4}
-          shadow-bias={-0.0001}
-        />
-        <directionalLight position={[-4, 3, 2]} intensity={0.32} color="#edf4fc" />
-        <directionalLight position={[0, -1, 3]} intensity={0.16} color="#faf5ea" />
+          <directionalLight
+            castShadow
+            position={[4.5, 7.5, 4.0]}
+            intensity={1.15}
+            shadow-mapSize={[1024, 1024]}
+            shadow-camera-near={0.5}
+            shadow-camera-far={18}
+            shadow-camera-left={-4}
+            shadow-camera-right={4}
+            shadow-camera-top={4}
+            shadow-camera-bottom={-4}
+            shadow-bias={-0.0001}
+          />
+          <directionalLight position={[-4, 3, 2]} intensity={0.32} color="#edf4fc" />
+          <directionalLight position={[0, -1, 3]} intensity={0.16} color="#faf5ea" />
 
-        <Suspense fallback={null}>
-          <StorageBed3D assemblyStep={assemblyStep} {...bedProps} />
-        </Suspense>
+          <Suspense fallback={null}>
+            <StorageBed3D assemblyStep={assemblyStep} {...bedProps} />
+          </Suspense>
 
-        <ContactShadows
-          position={[0, 0, 0]}
-          opacity={0.42}
-          scale={8}
-          blur={2.0}
-          far={3.5}
-          resolution={512}
-          color="#221b14"
-        />
+          <ContactShadows
+            position={[0, 0, 0]}
+            opacity={0.42}
+            scale={8}
+            blur={2.0}
+            far={3.5}
+            resolution={512}
+            color="#221b14"
+          />
 
-        <Suspense fallback={null}>
-          <ShowroomEnvironment />
-        </Suspense>
-      </Canvas>
+          <Suspense fallback={null}>
+            <ShowroomEnvironment />
+          </Suspense>
+        </Canvas>
+      </WebGLErrorBoundary>
     </div>
   );
 };

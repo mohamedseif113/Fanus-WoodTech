@@ -18,6 +18,10 @@ import {
   CADBoreholeCameraController,
 } from "@/components/furniture-3d/CADBoreholeReferenceScene";
 import {
+  WebGLErrorBoundary,
+  createSafeWebGLRenderer,
+} from "@/components/furniture-3d/WebGLErrorBoundary";
+import {
   Play,
   Pause,
   RotateCcw,
@@ -207,45 +211,52 @@ export default function CADScrewDemoClient() {
           </div>
 
           {/* Three.js Canvas */}
-          <Canvas
-            camera={{
-              position: activeTab === "borehole" ? [0.18, 0.28, 0.32] : [0.28, 0.20, 0.28],
-              fov: 30,
-              near: 0.01,
-              far: 20,
-            }}
-            gl={{ antialias: true, preserveDrawingBuffer: true }}
-            className="w-full h-full cursor-grab active:cursor-grabbing"
-          >
-            {/* Dark Slate CAD Environment Background */}
-            <color attach="background" args={["#1c1d22"]} />
+          <WebGLErrorBoundary className="rounded-none">
+            <Canvas
+              camera={{
+                position: activeTab === "borehole" ? [0.18, 0.28, 0.32] : [0.28, 0.20, 0.28],
+                fov: 30,
+                near: 0.01,
+                far: 20,
+              }}
+              gl={(canvas) =>
+                createSafeWebGLRenderer(canvas, {
+                  antialias: true,
+                  preserveDrawingBuffer: true,
+                })
+              }
+              className="w-full h-full cursor-grab active:cursor-grabbing"
+            >
+              {/* Dark Slate CAD Environment Background */}
+              <color attach="background" args={["#1c1d22"]} />
 
-            {/* Crisp Engineering Directional Lighting */}
-            <directionalLight position={[0.5, 0.8, 0.5]} intensity={1.2} />
-            <directionalLight position={[-0.4, 0.3, -0.3]} intensity={0.4} color="#94a3b8" />
-            <ambientLight intensity={0.8} />
+              {/* Crisp Engineering Directional Lighting */}
+              <directionalLight position={[0.5, 0.8, 0.5]} intensity={1.2} />
+              <directionalLight position={[-0.4, 0.3, -0.3]} intensity={0.4} color="#94a3b8" />
+              <ambientLight intensity={0.8} />
 
-            {/* Close-Up Camera Orbit Controls */}
-            {activeTab === "borehole" ? (
-              <>
-                <CADBoreholeCameraController />
-                <CADBoreholeReferenceScene
-                  showDimensions={showDimensions}
-                  showEdges={showEdges}
-                />
-              </>
-            ) : (
-              <>
-                <CADCameraController />
-                <CADScrewInstallationScene
-                  screwProgress={screwProgress}
-                  bracketProgress={bracketProgress}
-                  showDimensions={showDimensions}
-                  showEdges={showEdges}
-                />
-              </>
-            )}
-          </Canvas>
+              {/* Close-Up Camera Orbit Controls */}
+              {activeTab === "borehole" ? (
+                <>
+                  <CADBoreholeCameraController />
+                  <CADBoreholeReferenceScene
+                    showDimensions={showDimensions}
+                    showEdges={showEdges}
+                  />
+                </>
+              ) : (
+                <>
+                  <CADCameraController />
+                  <CADScrewInstallationScene
+                    screwProgress={screwProgress}
+                    bracketProgress={bracketProgress}
+                    showDimensions={showDimensions}
+                    showEdges={showEdges}
+                  />
+                </>
+              )}
+            </Canvas>
+          </WebGLErrorBoundary>
 
           {/* Interactive Bottom Scrub & Animation Bar */}
           <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 w-11/12 max-w-2xl bg-black/85 backdrop-blur-md rounded-xl p-3 border border-zinc-700/80 shadow-2xl flex flex-col gap-2.5">

@@ -13,6 +13,10 @@ import {
   CADScrewInstallationScene,
   CADCameraController,
 } from "@/components/furniture-3d/CADScrewInstallationScene";
+import {
+  WebGLErrorBoundary,
+  createSafeWebGLRenderer,
+} from "@/components/furniture-3d/WebGLErrorBoundary";
 
 declare global {
   interface Window {
@@ -71,34 +75,41 @@ export default function CADRenderPage() {
       }}
     >
       {/* ── 3D Viewport ─────────────────────────────────────────────────────── */}
-      <Canvas
-        camera={{
-          position: [camX, camY, camZ],
-          fov: 30,
-          near: 0.01,
-          far: 20,
-        }}
-        gl={{ antialias: true, preserveDrawingBuffer: true }}
-        style={{ width: "100%", height: "100%" }}
-      >
-        <color attach="background" args={["#1c1d22"]} />
+      <WebGLErrorBoundary className="rounded-none">
+        <Canvas
+          camera={{
+            position: [camX, camY, camZ],
+            fov: 30,
+            near: 0.01,
+            far: 20,
+          }}
+          gl={(canvas) =>
+            createSafeWebGLRenderer(canvas, {
+              antialias: true,
+              preserveDrawingBuffer: true,
+            })
+          }
+          style={{ width: "100%", height: "100%" }}
+        >
+          <color attach="background" args={["#1c1d22"]} />
 
-        <directionalLight
-          position={[0.5, 0.8, 0.5]}
-          intensity={1.2}
-        />
-        <directionalLight position={[-0.4, 0.3, -0.3]} intensity={0.4} color="#94a3b8" />
-        <ambientLight intensity={0.8} />
+          <directionalLight
+            position={[0.5, 0.8, 0.5]}
+            intensity={1.2}
+          />
+          <directionalLight position={[-0.4, 0.3, -0.3]} intensity={0.4} color="#94a3b8" />
+          <ambientLight intensity={0.8} />
 
-        <CADCameraController />
+          <CADCameraController />
 
-        <CADScrewInstallationScene
-          screwProgress={screwProgress}
-          bracketProgress={bracketProgress}
-          showDimensions={true}
-          showEdges={true}
-        />
-      </Canvas>
+          <CADScrewInstallationScene
+            screwProgress={screwProgress}
+            bracketProgress={bracketProgress}
+            showDimensions={true}
+            showEdges={true}
+          />
+        </Canvas>
+      </WebGLErrorBoundary>
 
       {/* ── CAD Viewport Standard HUD (Matches Reference Video) ──────────────── */}
       <div

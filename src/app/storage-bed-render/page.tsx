@@ -13,6 +13,10 @@ import { ContactShadows, Environment, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { StorageBed3D } from "@/components/furniture-3d/StorageBed3D";
 import { ASSEMBLY_STEPS } from "@/lib/constants/assemblySteps";
+import {
+  WebGLErrorBoundary,
+  createSafeWebGLRenderer,
+} from "@/components/furniture-3d/WebGLErrorBoundary";
 
 declare global {
   interface Window {
@@ -365,60 +369,68 @@ export default function StorageBedRenderPage() {
         zIndex: 99999,
       }}
     >
-      <Canvas
-        shadows
-        camera={{ position: [2.5, 1.4, 2.8], fov: 42 }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
-        style={{ width: "100%", height: "100%" }}
-      >
-        <RenderCameraController step={step} camRotY={camRotY} />
+      <WebGLErrorBoundary className="rounded-none">
+        <Canvas
+          shadows
+          camera={{ position: [2.5, 1.4, 2.8], fov: 42 }}
+          gl={(canvas) =>
+            createSafeWebGLRenderer(canvas, {
+              antialias: true,
+              alpha: true,
+              preserveDrawingBuffer: true,
+            })
+          }
+          style={{ width: "100%", height: "100%" }}
+        >
+          <RenderCameraController step={step} camRotY={camRotY} />
 
-        <Suspense fallback={null}>
-          <Environment files="/studio.hdr" />
-        </Suspense>
+          <Suspense fallback={null}>
+            <Environment files="/studio.hdr" />
+          </Suspense>
 
-        <directionalLight
-          castShadow
-          position={[4.5, 7.5, 4.0]}
-          intensity={1.2}
-          shadow-mapSize={[2048, 2048]}
-          shadow-camera-near={0.5}
-          shadow-camera-far={18}
-          shadow-camera-left={-4}
-          shadow-camera-right={4}
-          shadow-camera-top={4}
-          shadow-camera-bottom={-4}
-          shadow-bias={-0.0001}
-        />
-        <directionalLight position={[-4, 3, 2]} intensity={0.35} color="#edf4fc" />
-        <directionalLight position={[0, -1, 3]} intensity={0.18} color="#faf5ea" />
-
-        <Suspense fallback={null}>
-          <StorageBed3D
-            assemblyStep={step}
-            stepProgress={progress}
-            openRatio={openRatio}
-            explodedRatio={expRatio}
-            upholsteryColor="dove-grey"
-            frameMaterial="oak"
-            frameFinish="satin"
+          <directionalLight
+            castShadow
+            position={[4.5, 7.5, 4.0]}
+            intensity={1.2}
+            shadow-mapSize={[2048, 2048]}
+            shadow-camera-near={0.5}
+            shadow-camera-far={18}
+            shadow-camera-left={-4}
+            shadow-camera-right={4}
+            shadow-camera-top={4}
+            shadow-camera-bottom={-4}
+            shadow-bias={-0.0001}
           />
-        </Suspense>
+          <directionalLight position={[-4, 3, 2]} intensity={0.35} color="#edf4fc" />
+          <directionalLight position={[0, -1, 3]} intensity={0.18} color="#faf5ea" />
 
-        <ContactShadows
-          position={[0, 0, 0]}
-          opacity={0.44}
-          scale={8.5}
-          blur={2.0}
-          far={3.5}
-          resolution={1024}
-          color="#221b14"
-        />
+          <Suspense fallback={null}>
+            <StorageBed3D
+              assemblyStep={step}
+              stepProgress={progress}
+              openRatio={openRatio}
+              explodedRatio={expRatio}
+              upholsteryColor="dove-grey"
+              frameMaterial="oak"
+              frameFinish="satin"
+            />
+          </Suspense>
 
-        <Suspense fallback={null}>
-          <ShowroomEnvironment />
-        </Suspense>
-      </Canvas>
+          <ContactShadows
+            position={[0, 0, 0]}
+            opacity={0.44}
+            scale={8.5}
+            blur={2.0}
+            far={3.5}
+            resolution={1024}
+            color="#221b14"
+          />
+
+          <Suspense fallback={null}>
+            <ShowroomEnvironment />
+          </Suspense>
+        </Canvas>
+      </WebGLErrorBoundary>
     </div>
   );
 }

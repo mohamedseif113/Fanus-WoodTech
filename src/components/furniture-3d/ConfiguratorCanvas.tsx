@@ -11,6 +11,7 @@ import { DimensionGuides } from "./DimensionGuides";
 import { HumanScaleFigure } from "./HumanScaleFigure";
 import { useConfiguratorStore } from "@/store/useConfiguratorStore";
 import { useTVStandStore } from "@/store/useTVStandStore";
+import { WebGLErrorBoundary, createSafeWebGLRenderer } from "./WebGLErrorBoundary";
 
 interface CameraControllerProps {
   is2D: boolean;
@@ -136,109 +137,117 @@ export const ConfiguratorCanvas: React.FC<ConfiguratorCanvasProps> = ({
 
   return (
     <div className="w-full h-full relative select-none bg-[#ded7cb]">
-      <Canvas
-        shadows
-        camera={{ position: [2.4, 1.45, 2.7], fov: 45 }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
-        className="canvas-3d-cursor"
-      >
-        <CameraController is2D={is2D} isTVStand={isTV} />
+      <WebGLErrorBoundary className="rounded-none">
+        <Canvas
+          shadows
+          camera={{ position: [2.4, 1.45, 2.7], fov: 45 }}
+          gl={(canvas) =>
+            createSafeWebGLRenderer(canvas, {
+              antialias: true,
+              alpha: true,
+              preserveDrawingBuffer: true,
+            })
+          }
+          className="canvas-3d-cursor"
+        >
+          <CameraController is2D={is2D} isTVStand={isTV} />
 
-        {/* Studio HDR environment lighting */}
-        <Suspense fallback={null}>
-          <Environment files="/studio.hdr" />
-        </Suspense>
-
-        {/* Directional light for subtle grounding shadows under the furniture */}
-        <directionalLight
-          castShadow
-          position={[4.5, 7.5, 4.0]}
-          intensity={1.1}
-          shadow-mapSize={[1024, 1024]}
-          shadow-camera-near={0.5}
-          shadow-camera-far={16}
-          shadow-camera-left={-3.2}
-          shadow-camera-right={3.2}
-          shadow-camera-top={3.2}
-          shadow-camera-bottom={-3.2}
-          shadow-bias={-0.0001}
-        />
-        {/* Fill lights */}
-        <directionalLight position={[-4, 3, 2]} intensity={0.28} color="#edf4fc" />
-        <directionalLight position={[0, -1, 3]} intensity={0.14} color="#faf5ea" />
-
-        {/* 3D Furniture Models */}
-        {isTV ? (
-          <TVStand3D
-            width={tvState.dimensions.width}
-            height={tvState.dimensions.height}
-            depth={tvState.dimensions.depth}
-            upperHeight={tvState.dimensions.upperHeight}
-            upperSection={tvState.upperSection}
-            upperDoors={tvState.upperDoors}
-            openShelvesCount={tvState.openShelvesCount}
-            sidePanels={tvState.sidePanels}
-            backPanel={tvState.backPanel}
-            tvNiche={tvState.tvNiche}
-            material={tvState.material}
-            finish={tvState.finish}
-            handleStyle={tvState.handleStyle}
-            legStyle={tvState.legStyle}
-            explodedView={tvState.explodedView}
-          />
-        ) : (
-          <Cabinet3D
-            dimensions={cabinetState.dimensions}
-            shelfCount={cabinetState.shelfCount}
-            material={cabinetState.material}
-            doorType={cabinetState.doorType}
-            handleStyle={cabinetState.handleStyle}
-            legStyle={cabinetState.legStyle}
-            finish={cabinetState.finish}
-            backPanel={cabinetState.backPanel}
-            explodedView={cabinetState.explodedView}
-          />
-        )}
-
-        {/* 1.80m Human Scale Figure with 180 cm label and no floor shadow */}
-        {showHumanScale && !isExploded && (
+          {/* Studio HDR environment lighting */}
           <Suspense fallback={null}>
-            <HumanScaleFigure position={humanPosition} visible={true} />
+            <Environment files="/studio.hdr" />
           </Suspense>
-        )}
 
-        {/* 3D Dimension Guides */}
-        {!isExploded && showDimensions && (
-          <DimensionGuides
-            dimensions={
-              isTV
-                ? {
-                    width: tvState.dimensions.width,
-                    height: tvTotalHeight,
-                    depth: tvState.dimensions.depth,
-                  }
-                : cabinetState.dimensions
-            }
-            visible={showDimensions}
+          {/* Directional light for subtle grounding shadows under the furniture */}
+          <directionalLight
+            castShadow
+            position={[4.5, 7.5, 4.0]}
+            intensity={1.1}
+            shadow-mapSize={[1024, 1024]}
+            shadow-camera-near={0.5}
+            shadow-camera-far={16}
+            shadow-camera-left={-3.2}
+            shadow-camera-right={3.2}
+            shadow-camera-top={3.2}
+            shadow-camera-bottom={-3.2}
+            shadow-bias={-0.0001}
           />
-        )}
+          {/* Fill lights */}
+          <directionalLight position={[-4, 3, 2]} intensity={0.28} color="#edf4fc" />
+          <directionalLight position={[0, -1, 3]} intensity={0.14} color="#faf5ea" />
 
-        {/* Ground Contact Shadows for furniture */}
-        <ContactShadows
-          position={[0, 0, 0]}
-          opacity={0.45}
-          scale={7.0}
-          blur={1.8}
-          far={3.0}
-          resolution={512}
-          color="#221b14"
-        />
+          {/* 3D Furniture Models */}
+          {isTV ? (
+            <TVStand3D
+              width={tvState.dimensions.width}
+              height={tvState.dimensions.height}
+              depth={tvState.dimensions.depth}
+              upperHeight={tvState.dimensions.upperHeight}
+              upperSection={tvState.upperSection}
+              upperDoors={tvState.upperDoors}
+              openShelvesCount={tvState.openShelvesCount}
+              sidePanels={tvState.sidePanels}
+              backPanel={tvState.backPanel}
+              tvNiche={tvState.tvNiche}
+              material={tvState.material}
+              finish={tvState.finish}
+              handleStyle={tvState.handleStyle}
+              legStyle={tvState.legStyle}
+              explodedView={tvState.explodedView}
+            />
+          ) : (
+            <Cabinet3D
+              dimensions={cabinetState.dimensions}
+              shelfCount={cabinetState.shelfCount}
+              material={cabinetState.material}
+              doorType={cabinetState.doorType}
+              handleStyle={cabinetState.handleStyle}
+              legStyle={cabinetState.legStyle}
+              finish={cabinetState.finish}
+              backPanel={cabinetState.backPanel}
+              explodedView={cabinetState.explodedView}
+            />
+          )}
 
-        {/* Restored Showroom Floor & Wall */}
-        <Suspense fallback={null}>
-          <ShowroomEnvironment />
-        </Suspense>
-      </Canvas>
+          {/* 1.80m Human Scale Figure with 180 cm label and no floor shadow */}
+          {showHumanScale && !isExploded && (
+            <Suspense fallback={null}>
+              <HumanScaleFigure position={humanPosition} visible={true} />
+            </Suspense>
+          )}
+
+          {/* 3D Dimension Guides */}
+          {!isExploded && showDimensions && (
+            <DimensionGuides
+              dimensions={
+                isTV
+                  ? {
+                      width: tvState.dimensions.width,
+                      height: tvTotalHeight,
+                      depth: tvState.dimensions.depth,
+                    }
+                  : cabinetState.dimensions
+              }
+              visible={showDimensions}
+            />
+          )}
+
+          {/* Ground Contact Shadows for furniture */}
+          <ContactShadows
+            position={[0, 0, 0]}
+            opacity={0.45}
+            scale={7.0}
+            blur={1.8}
+            far={3.0}
+            resolution={512}
+            color="#221b14"
+          />
+
+          {/* Restored Showroom Floor & Wall */}
+          <Suspense fallback={null}>
+            <ShowroomEnvironment />
+          </Suspense>
+        </Canvas>
+      </WebGLErrorBoundary>
     </div>
   );
 };
