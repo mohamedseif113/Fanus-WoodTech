@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useI18nStore } from "@/store/useI18nStore";
@@ -12,14 +12,50 @@ import {
   CheckCircle2,
   Cpu,
   MoveRight,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause,
 } from "lucide-react";
 import { easeOutCubic, HoverElevate } from "@/components/ui/motion";
-import { configuratorHref, formatTry, getDesign } from "@/lib/catalog";
 
 export const HeroSection: React.FC = () => {
   const { t, language } = useI18nStore();
   const isEn = language === "en";
-  const showcase = getDesign("living-room", 390) || getDesign("living-room", 395);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+
+  // Ensure autoplay on mount
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        // Autoplay policy prevented playback, keep muted and retry
+        if (videoRef.current) {
+          videoRef.current.muted = true;
+          videoRef.current.play().catch(() => {});
+        }
+      });
+    }
+  }, []);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoRef.current.muted;
+    setIsMuted(videoRef.current.muted);
+  };
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F5F2EB] to-[#FAF8F5] pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-stone-200/80">
@@ -136,7 +172,7 @@ export const HeroSection: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* RIGHT: Visual Showcase Card */}
+          {/* RIGHT: Visual Showcase Video Card (Replaced Floor display cabinet) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -144,44 +180,68 @@ export const HeroSection: React.FC = () => {
             className="lg:col-span-5 relative"
           >
             <div className="relative rounded-3xl overflow-hidden border border-stone-200/90 shadow-soft-xl bg-white p-2 group">
-              <div className="relative h-[420px] rounded-2xl overflow-hidden">
-                <img
-                  src={showcase?.picture}
-                  alt={showcase?.title || "Furniture"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              <div className="relative h-[420px] rounded-2xl overflow-hidden bg-stone-900">
+                {/* Auto-playing Desktop Video */}
+                <video
+                  ref={videoRef}
+                  src="/home-page-desktop.mp4"
+                  autoPlay
+                  loop
+                  muted={isMuted}
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-black/10" />
 
-                {/* Floating Interactive 3D Card Pill */}
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.4 }}
-                  className="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/60 shadow-soft-md flex items-center gap-2"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-xs font-semibold text-stone-900">
-                    {isEn ? "WebGL 3D Live Engine" : "WebGL 3D Canlı Motor"}
-                  </span>
-                </motion.div>
+                {/* Subtle gradient overlay for readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-transparent to-black/25 pointer-events-none" />
 
-                {/* Bottom Overlay Info */}
-                <div className="absolute bottom-5 left-5 right-5 text-white space-y-2">
-                  <div className="text-[11px] font-semibold text-amber-300 tracking-woodcoder-tag uppercase">
-                    {isEn ? "Featured Showcase Module" : "Öne Çıkan Vitrin Modülü"}
+                {/* Top Interactive Controls & Live Pill */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+                  <div className="bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20 shadow-soft-md flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                    <span className="text-xs font-semibold text-white tracking-wide">
+                      {isEn ? "3D Studio Preview" : "3D Stüdyo Tanıtımı"}
+                    </span>
                   </div>
-                  <div className="flex justify-between items-end">
+
+                  {/* Play/Pause & Mute/Unmute Quick Actions */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={togglePlay}
+                      className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all shadow-sm active:scale-95"
+                      title={isPlaying ? "Durdur" : "Oynat"}
+                    >
+                      {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                    </button>
+
+                    <button
+                      onClick={toggleMute}
+                      className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all shadow-sm active:scale-95"
+                      title={isMuted ? "Sesi Aç" : "Sesi Kapat"}
+                    >
+                      {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Bottom Overlay Info & Action */}
+                <div className="absolute bottom-5 left-5 right-5 text-white space-y-2 z-10">
+                  <div className="text-[11px] font-semibold text-amber-300 tracking-woodcoder-tag uppercase drop-shadow-sm flex items-center gap-2">
+                    <span>{isEn ? "Interactive 3D Furniture Studio" : "İnteraktif 3D Mobilya Stüdyosu"}</span>
+                  </div>
+                  <div className="flex justify-between items-end gap-3">
                     <div>
-                      <h3 className="font-bold text-lg text-white">
-                        {showcase?.title}
+                      <h3 className="font-extrabold text-lg text-white drop-shadow-sm">
+                        Fanus WoodTech 3D
                       </h3>
-                      <p className="text-xs text-stone-300">
-                        {showcase ? formatTry(showcase.price) : ""} · {showcase?.categoryTitle}
+                      <p className="text-xs text-stone-200 drop-shadow-sm">
+                        {isEn ? "Smart Configurator & CNC Production" : "Akıllı 3D Konfigüratör & CNC Üretim"}
                       </p>
                     </div>
                     <Link
-                      href={showcase ? configuratorHref(showcase) : "/configurator"}
-                      className="px-3.5 py-2 bg-white text-stone-900 font-bold text-xs rounded-xl shadow-soft-sm hover:bg-wood-100 transition-all flex items-center gap-1.5 active:scale-95"
+                      href="/configurator"
+                      className="px-4 py-2.5 bg-white hover:bg-wood-50 text-stone-900 font-bold text-xs rounded-xl shadow-soft-md transition-all flex items-center gap-1.5 active:scale-95 shrink-0"
                     >
                       <span>{isEn ? "Customize 3D" : "3D Özelleştir"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
